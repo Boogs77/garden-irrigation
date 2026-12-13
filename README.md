@@ -15,8 +15,8 @@ diagrams by [Survival Hacking](https://github.com/SurvivalHacking).
 | 1 | NodeMCU (ESP8266) |
 | 1 | 6-channel relay board, **active high** |
 | 5 (+1 spare) | 12 V DC solenoid valves |
-| 1 | 12 V DC supply for the valves |
-| 1 | isolated AC-DC module, 85-265 V AC to 5 V 700 mA, for the board and the relays |
+| 1 | 12 V DC 5 A supply for the valves (for example Mean Well LRS-60-12) |
+| 1 | isolated AC-DC module, 230 V AC to 5 V 2 A, for the board and the relays (for example Mean Well IRM-10-5) |
 | 6 | 1N4007 diodes, one across each valve (suggested) |
 | 1 | T500 mA fuse on the live wire of the 5 V module (suggested) |
 
@@ -34,8 +34,12 @@ to 12 V minus.
 **The relay board must be active high.** D8 (GPIO15) has to be low when the ESP8266 starts: with an
 active-low board the relay input pulls it high and the board does not boot.
 
-The 5 V module is small for six relays: each coil takes some 70 mA. Open one or two zones at a time,
-or use a bigger supply.
+The supplies are sized to keep all six zones open together:
+
+- 5 V: six relay coils of about 75 mA each plus the NodeMCU stay below 1 A, with a 2 A module;
+- 12 V: up to 0.6 A per valve, 3.6 A in total, with a 5 A supply. Check the label of your valves.
+
+Check also that the water pressure is enough to feed all the zones at once.
 
 ## Mains voltage
 

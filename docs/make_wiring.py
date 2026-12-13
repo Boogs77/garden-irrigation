@@ -123,7 +123,7 @@ def valves():
 
 def supply12():
     rect(752, 660, 118, 40, "#c9ccd1", "#555", 2, 4)
-    text(806, 677, "12 V DC supply", 10, anchor="middle")
+    text(806, 677, "12 V 5 A supply", 10, anchor="middle")
     text(806, 691, "for the valves", 9, anchor="middle", bold=False)
     text(862, 671, "+", 11, anchor="end")
     text(862, 695, "&#8722;", 11, anchor="end")
@@ -170,7 +170,7 @@ def wiring():
 
 def note():
     text(330, 722, "Suggested: a 1N4007 diode across each valve.", 11)
-    text(330, 739, "Open only one or two zones at a time (5 V 0.7 A supply).", 11)
+    text(330, 739, "All six zones can be open together (valves up to 0.6 A each).", 11)
 
 
 def power():
@@ -186,7 +186,7 @@ def power():
     for y, name in ((542, "GND"), (568, "+5V")):
         circle(338, y, 6, "#d4af37")
         text(330, y + 4, name, 10, "#fff", "end")
-    label(282, 490, "ISOLATED 5 V 0.7 A SUPPLY", 11, "middle")
+    label(282, 490, "ISOLATED 5 V 2 A SUPPLY", 11, "middle")
     # mains terminal
     rect(62, 510, 44, 100, "#2f9e44", "#14532d", 2, 3)
     for y, name in ((530, "L"), (590, "N")):
@@ -217,7 +217,7 @@ def title_block():
     line(x + 250, y, x + 250, y + 58, "#8b1a1a")
     text(x + 8, y + 16, "TITLE:", 9, "#8b1a1a", bold=False)
     text(x + 145, y + 17, "GARDEN IRRIGATION", 13, anchor="middle")
-    text(x + 258, y + 16, "REV: 1.0", 10, BLUE, bold=False)
+    text(x + 258, y + 16, "REV: 1.1", 10, BLUE, bold=False)
     text(x + 8, y + 36, "Project: github.com/Boogs77", 10, bold=False)
     text(x + 258, y + 36, "Sheet: 1/1", 10, bold=False)
     text(x + 8, y + 53, "Date: 2026-12-13", 10, bold=False)
