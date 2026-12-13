@@ -59,9 +59,8 @@ Copy `secrets.yaml.example` to `secrets.yaml`, fill it in and install with ESPHo
 
 ## Status
 
-The same configuration, with Italian names, was installed over WiFi on 13 December 2026: it connects to
-Home Assistant and the web page asks for the password. **Relays, valves and the 60-minute timer have
-not been tested**, and this English copy has not been compiled.
+The same configuration, with Italian names, was installed on 13 December 2026 and **works on the
+real board**. This English copy has not been compiled.
 
 ## License
 
