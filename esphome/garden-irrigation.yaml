@@ -1,0 +1,201 @@
+# ESPHome firmware of the garden irrigation controller: NodeMCU + 6-relay board (active high).
+# Secrets and network address removed. The device runs this configuration with Italian names;
+# this English copy has not been compiled.
+substitutions:
+  # every zone switches itself off after this time
+  max_run: 60min
+
+esphome:
+  name: garden-irrigation
+
+esp8266:
+  board: nodemcuv2
+
+wifi:
+  ssid: !secret ssid
+  password: !secret wifi_pwd
+
+  # Optional fixed address
+  # manual_ip:
+  #   static_ip: 192.168.x.x
+  #   gateway: 192.168.x.1
+  #   subnet: 255.255.255.0
+
+  # Fallback hotspot (captive portal) in case the WiFi connection fails
+  ap:
+    ssid: "Garden Irrigation"
+    password: !secret web_password
+
+captive_portal:
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret web_password
+
+web_server:
+  port: 80
+  version: 3
+  js_include: dark.js
+  ota: false
+  auth:
+    type: digest
+    username: !secret web_username
+    password: !secret web_password
+  sorting_groups:
+    - id: group_main
+      name: "Zones"
+      sorting_weight: 10
+    - id: group_diag
+      name: "Diagnostics"
+      sorting_weight: 90
+
+button:
+  - platform: restart
+    name: "Restart"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 90
+
+switch:
+  - platform: gpio
+    id: zone_1
+    name: "Irrigation zone 1"
+    pin: D1
+    icon: mdi:water-pump
+    restore_mode: ALWAYS_OFF
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 10
+    on_turn_on:
+      - script.execute: timer_1
+    on_turn_off:
+      - script.stop: timer_1
+
+  - platform: gpio
+    id: zone_2
+    name: "Irrigation zone 2"
+    pin: D2
+    icon: mdi:water-pump
+    restore_mode: ALWAYS_OFF
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 20
+    on_turn_on:
+      - script.execute: timer_2
+    on_turn_off:
+      - script.stop: timer_2
+
+  - platform: gpio
+    id: zone_3
+    name: "Irrigation zone 3"
+    pin: D5
+    icon: mdi:water-pump
+    restore_mode: ALWAYS_OFF
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 30
+    on_turn_on:
+      - script.execute: timer_3
+    on_turn_off:
+      - script.stop: timer_3
+
+  - platform: gpio
+    id: zone_4
+    name: "Irrigation zone 4"
+    pin: D6
+    icon: mdi:water-pump
+    restore_mode: ALWAYS_OFF
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 40
+    on_turn_on:
+      - script.execute: timer_4
+    on_turn_off:
+      - script.stop: timer_4
+
+  - platform: gpio
+    id: zone_5
+    name: "Irrigation zone 5"
+    pin: D7
+    icon: mdi:water-pump
+    restore_mode: ALWAYS_OFF
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 50
+    on_turn_on:
+      - script.execute: timer_5
+    on_turn_off:
+      - script.stop: timer_5
+
+  - platform: gpio
+    id: zone_6
+    name: "Irrigation spare"
+    pin: D8
+    icon: mdi:alien-outline
+    restore_mode: ALWAYS_OFF
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 60
+    on_turn_on:
+      - script.execute: timer_6
+    on_turn_off:
+      - script.stop: timer_6
+
+# Safety timers: restarted every time a zone is switched on.
+script:
+  - id: timer_1
+    mode: restart
+    then:
+      - delay: ${max_run}
+      - switch.turn_off: zone_1
+  - id: timer_2
+    mode: restart
+    then:
+      - delay: ${max_run}
+      - switch.turn_off: zone_2
+  - id: timer_3
+    mode: restart
+    then:
+      - delay: ${max_run}
+      - switch.turn_off: zone_3
+  - id: timer_4
+    mode: restart
+    then:
+      - delay: ${max_run}
+      - switch.turn_off: zone_4
+  - id: timer_5
+    mode: restart
+    then:
+      - delay: ${max_run}
+      - switch.turn_off: zone_5
+  - id: timer_6
+    mode: restart
+    then:
+      - delay: ${max_run}
+      - switch.turn_off: zone_6
+
+binary_sensor:
+  - platform: status
+    name: "Irrigation Status Sensor"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 30
+
+sensor:
+  - platform: wifi_signal
+    name: "Irrigation WiFi Signal Sensor"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 10
+    update_interval: 60s
+  - platform: uptime
+    name: "Irrigation Uptime Sensor"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 20
